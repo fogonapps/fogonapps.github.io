@@ -67,8 +67,8 @@ img, video { display: block; max-width: 100%; }
 .version { display: block; }
 .escena { position: relative; height: 560px; }
 .escena .telefono { position: absolute; max-width: 260px; }
-.escena .t1 { left: 4%; top: 40px; transform: rotate(-6deg); z-index: 1; }
-.escena .t2 { right: 4%; top: 0; transform: rotate(4deg); z-index: 2; }
+.escena .t1 { left: 2%; top: 48px; transform: rotate(-7deg); z-index: 1; }
+.escena .t2 { right: 2%; top: 0; transform: rotate(4deg); z-index: 2; }
 
 /* Promesas */
 .promesas { border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); padding: 22px 0; display: flex; flex-wrap: wrap; gap: 8px 40px; font-weight: 600; }
@@ -135,10 +135,11 @@ footer .creditos { margin-top: 20px; max-width: 90ch; font-size: 13px; }
 
 /* Movimiento: los teléfonos de la portada llegan con resorte y cada pantalla entra al llegar a ella. */
 @media (prefers-reduced-motion: no-preference) {
-  .escena .t1 { animation: entra1 1s var(--resorte) both .1s; }
-  .escena .t2 { animation: entra2 1s var(--resorte) both .25s; }
-  @keyframes entra1 { from { opacity: 0; transform: translate(40px, 60px) rotate(0deg) scale(.92); } }
-  @keyframes entra2 { from { opacity: 0; transform: translate(-40px, 80px) rotate(0deg) scale(.92); } }
+  /* Cada uno llega desde su lado, sin pasarse de largo, para que nunca crucen por el lugar del otro. */
+  .escena .t2 { animation: entra2 .9s cubic-bezier(.2, .8, .2, 1) both .1s; }
+  .escena .t1 { animation: entra1 .9s cubic-bezier(.2, .8, .2, 1) both .3s; }
+  @keyframes entra1 { from { opacity: 0; transform: translate(-36px, 56px) rotate(-11deg); } }
+  @keyframes entra2 { from { opacity: 0; transform: translate(28px, 72px) rotate(7deg); } }
   .js .aparece { opacity: 0; transform: translateY(48px) rotate(-1.5deg) scale(.96); transition: opacity .7s ease, transform .9s var(--resorte); }
   .js .aparece.visto { opacity: 1; transform: none; }
   .js .par .aparece:last-child { transition-delay: .12s; }
@@ -149,8 +150,9 @@ footer .creditos { margin-top: 20px; max-width: 90ch; font-size: 13px; }
   .portada, .testers, .gratis, .parada { grid-template-columns: minmax(0, 1fr); }
   .parada.al-reves .texto { order: 0; }
   .portada { padding-top: 16px; gap: 24px; }
-  .escena { height: 470px; max-width: 420px; width: 100%; margin: 0 auto; }
-  .escena .telefono { max-width: 210px; }
+  .escena { height: 440px; max-width: 400px; width: 100%; margin: 0 auto; }
+  .escena .telefono { max-width: 52%; }
+  .escena .t1 { top: 36px; }
   .funciones, .pasos { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .testers { padding: 32px 24px; border-radius: 24px; }
   .barra nav { display: none; }
@@ -186,8 +188,8 @@ footer .creditos { margin-top: 20px; max-width: 90ch; font-size: 13px; }
         <p class="nota">Fabs está en prueba cerrada en Google Play. Entra como tester y la tienes hoy.</p>
       </div>
       <div class="escena">
-        <div class="telefono t1"><img src="recursos/capturas/02-ficha.webp" alt="La ficha de Nosferatu en Fabs: portada grande, estado Visto y cuatro estrellas y media." width="540" height="1200"></div>
-        <div class="telefono t2"><img src="recursos/capturas/01-inicio.webp" alt="El inicio de Fabs: las doce obras terminadas en el año y tu diario con Don Quijote, Caruso y Nosferatu." width="540" height="1200"></div>
+        <div class="telefono t1"><img src="recursos/capturas/02-ficha.webp" alt="La ficha de Duna: Parte dos en Fabs: el póster grande, Denis Villeneuve, la nota de TMDB, estado Visto y cinco estrellas." width="540" height="1200"></div>
+        <div class="telefono t2"><img src="recursos/capturas/01-inicio.webp" alt="El inicio de Fabs: The Last of Us en curso, 24 obras terminadas en el año y Duna: Parte dos en tu diario." width="540" height="1200"></div>
       </div>
     </div>
 
@@ -203,7 +205,7 @@ footer .creditos { margin-top: 20px; max-width: 90ch; font-size: 13px; }
           <li><strong>Elegir varias</strong> para anotar una tanda de una sola vez.</li>
         </ul>
       </div>
-      <div class="telefono aparece"><video class="clip" src="recursos/fabs-registro.mp4" poster="recursos/capturas/03-registro-rapido.webp" muted loop playsinline preload="none" aria-label="Una pulsación larga sobre Don Quijote abre el registro rápido: cinco estrellas, Guardar, y queda anotado en el diario."></video></div>
+      <div class="telefono aparece"><video class="clip" src="recursos/fabs-registro.mp4" poster="recursos/capturas/03-registro-rapido.webp" muted loop playsinline preload="none" aria-label="Una pulsación larga sobre The Last of Us abre el registro rápido: cinco estrellas, Guardar, y queda anotado en el diario."></video></div>
     </div>
 
     <div class="parada al-reves">
@@ -216,7 +218,7 @@ footer .creditos { margin-top: 20px; max-width: 90ch; font-size: 13px; }
           <li><strong>Toca al director, al autor o al artista</strong> y abre su perfil con su obra.</li>
         </ul>
       </div>
-      <div class="telefono corto aparece"><video class="clip" src="recursos/fabs-portada.mp4" muted loop playsinline preload="none" aria-label="Al tocar Nosferatu, su portada crece desde la cuadrícula hasta la ficha, y vuelve a su lugar al salir."></video></div>
+      <div class="telefono corto aparece"><video class="clip" src="recursos/fabs-portada.mp4" muted loop playsinline preload="none" aria-label="Al tocar Frieren, su portada crece hasta la ficha, y vuelve a su lugar al salir."></video></div>
     </div>
 
     <div class="parada">
@@ -230,8 +232,8 @@ footer .creditos { margin-top: 20px; max-width: 90ch; font-size: 13px; }
         </ul>
       </div>
       <div class="par">
-        <div class="telefono aparece"><img src="recursos/capturas/04-diario.webp" alt="El diario de noviembre en cuadrícula, con portadas y estrellas." width="540" height="1200" loading="lazy"></div>
-        <div class="telefono aparece"><img src="recursos/capturas/05-resumen.webp" alt="Tus cifras de 2026: obras terminadas, género favorito Terror y páginas leídas." width="540" height="1200" loading="lazy"></div>
+        <div class="telefono aparece"><img src="recursos/capturas/04-diario.webp" alt="El diario de noviembre en cuadrícula: Duna: Parte dos, Spider-Man, Hades II, Oppenheimer, El Oso, Interestelar, Barbie, Parásitos y más, con sus estrellas." width="540" height="1200" loading="lazy"></div>
+        <div class="telefono aparece"><img src="recursos/capturas/05-resumen.webp" alt="Tus cifras de 2026: 24 obras terminadas, género favorito Aventura, Christopher Nolan como quien más aparece y páginas leídas." width="540" height="1200" loading="lazy"></div>
       </div>
     </div>
 
@@ -358,7 +360,7 @@ footer .creditos { margin-top: 20px; max-width: 90ch; font-size: 13px; }
       <a href="https://bsky.app/profile/fogonapps.bsky.social">Bluesky</a>
       <a href="https://mastodon.social/@fogonapps" rel="me">Mastodon</a>
     </nav>
-    <p class="creditos">Fabs usa TMDB y su API, pero no está respaldada, certificada ni aprobada por TMDB. Libros de Open Library, música de MusicBrainz y Cover Art Archive, videojuegos de IGDB y Wikidata. Las obras de las capturas son de dominio público.</p>
+    <p class="creditos">Fabs usa TMDB y su API, pero no está respaldada, certificada ni aprobada por TMDB. Libros de Open Library, música de MusicBrainz y Cover Art Archive, videojuegos de IGDB y Wikidata. Los pósters y portadas de las capturas son de sus dueños y aparecen solo para mostrar cómo funciona la app.</p>
   </footer>
 </div>
 <script>
