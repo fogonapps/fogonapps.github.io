@@ -130,6 +130,7 @@ footer .fila { display: flex; flex-wrap: wrap; justify-content: space-between; g
 footer .firma { display: flex; align-items: center; gap: 8px; }
 footer .firma img { width: 16px; height: 16px; }
 footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+footer .redes { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 16px; }
 footer .creditos { margin-top: 20px; max-width: 90ch; font-size: 13px; }
 
 /* Movimiento: los teléfonos de la portada llegan con resorte y cada pantalla entra al llegar a ella. */
@@ -339,7 +340,7 @@ footer .creditos { margin-top: 20px; max-width: 90ch; font-size: 13px; }
 
   <footer>
     <div class="fila">
-      <p class="firma"><img src="recursos/chispa.svg" alt=""> Fabs es una app de Fogón.</p>
+      <p class="firma"><img src="recursos/chispa.svg" alt=""> Fabs es una app de Fogón: apps sin anuncios y de código abierto.</p>
       <nav aria-label="Enlaces">
         <a href="https://github.com/fogonapps/fogon">Código</a>
         <a href="https://fogonapps.duckdns.org/privacidad">Privacidad</a>
@@ -348,6 +349,15 @@ footer .creditos { margin-top: 20px; max-width: 90ch; font-size: 13px; }
         <a href="mailto:fogonapps@gmail.com">fogonapps@gmail.com</a>
       </nav>
     </div>
+    <nav class="redes" aria-label="Fogón en redes">
+      <a href="https://discord.gg/EcWyVd85YN">Discord</a>
+      <a href="https://www.tiktok.com/@fogonapps">TikTok</a>
+      <a href="https://www.instagram.com/fogonapps/">Instagram</a>
+      <a href="https://www.youtube.com/@Fogonapps">YouTube</a>
+      <a href="https://www.facebook.com/profile.php?id=61596724799870">Facebook</a>
+      <a href="https://bsky.app/profile/fogonapps.bsky.social">Bluesky</a>
+      <a href="https://mastodon.social/@fogonapps" rel="me">Mastodon</a>
+    </nav>
     <p class="creditos">Fabs usa TMDB y su API, pero no está respaldada, certificada ni aprobada por TMDB. Libros de Open Library, música de MusicBrainz y Cover Art Archive, videojuegos de IGDB y Wikidata. Las obras de las capturas son de dominio público.</p>
   </footer>
 </div>
